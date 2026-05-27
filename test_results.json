@@ -1,0 +1,188 @@
+{
+  "test_1_model_load": {
+    "status": "PASS",
+    "files_loaded": [
+      "rf_pipeline.pkl",
+      "lr_pipeline.pkl",
+      "label_encoder.pkl",
+      "column_order.json"
+    ]
+  },
+  "test_2_performance": {
+    "random_forest": {
+      "Accuracy": 0.96285,
+      "Precision": 0.968498,
+      "Recall": 0.945242,
+      "F1-Score": 0.956728,
+      "ROC-AUC": 0.994368,
+      "Log-Loss": 0.103716
+    },
+    "logistic_regression": {
+      "Accuracy": 0.87142,
+      "Precision": 0.844938,
+      "Recall": 0.862307,
+      "F1-Score": 0.853534,
+      "ROC-AUC": 0.929309,
+      "Log-Loss": 0.332676
+    },
+    "rf_inference_ms": 1088.37,
+    "lr_inference_ms": 176.27
+  },
+  "test_3_single_predictions": [
+    {
+      "case": "Ideal Business Traveller",
+      "expected": "Satisfied",
+      "rf_prediction": "Satisfied",
+      "rf_p_satisfied": 0.9929,
+      "rf_confidence": 0.9929,
+      "lr_prediction": "Satisfied",
+      "lr_confidence": 0.9995,
+      "models_agree": true
+    },
+    {
+      "case": "Unhappy Economy Passenger",
+      "expected": "Neutral or Dissatisfied",
+      "rf_prediction": "Neutral or Dissatisfied",
+      "rf_p_satisfied": 0.0113,
+      "rf_confidence": 0.9887,
+      "lr_prediction": "Neutral or Dissatisfied",
+      "lr_confidence": 0.8317,
+      "models_agree": true
+    },
+    {
+      "case": "Mixed Signals Passenger",
+      "expected": "?",
+      "rf_prediction": "Neutral or Dissatisfied",
+      "rf_p_satisfied": 0.3438,
+      "rf_confidence": 0.6562,
+      "lr_prediction": "Satisfied",
+      "lr_confidence": 0.9701,
+      "models_agree": false
+    },
+    {
+      "case": "Economy Plus Loyal Customer",
+      "expected": "?",
+      "rf_prediction": "Satisfied",
+      "rf_p_satisfied": 0.7718,
+      "rf_confidence": 0.7718,
+      "lr_prediction": "Satisfied",
+      "lr_confidence": 0.9951,
+      "models_agree": true
+    },
+    {
+      "case": "Young Economy First-Timer",
+      "expected": "Neutral or Dissatisfied",
+      "rf_prediction": "Neutral or Dissatisfied",
+      "rf_p_satisfied": 0.0218,
+      "rf_confidence": 0.9782,
+      "lr_prediction": "Satisfied",
+      "lr_confidence": 0.6903,
+      "models_agree": false
+    }
+  ],
+  "test_4_confidence_analysis": [
+    {
+      "threshold": 0.6,
+      "samples": 25177,
+      "coverage_pct": 96.92,
+      "accuracy": 0.974818
+    },
+    {
+      "threshold": 0.7,
+      "samples": 24101,
+      "coverage_pct": 92.78,
+      "accuracy": 0.985104
+    },
+    {
+      "threshold": 0.8,
+      "samples": 22949,
+      "coverage_pct": 88.35,
+      "accuracy": 0.993856
+    },
+    {
+      "threshold": 0.9,
+      "samples": 21036,
+      "coverage_pct": 80.98,
+      "accuracy": 0.99729
+    },
+    {
+      "threshold": 0.95,
+      "samples": 18737,
+      "coverage_pct": 72.13,
+      "accuracy": 0.998879
+    }
+  ],
+  "test_5_model_agreement": {
+    "agreement_count": 23203,
+    "disagreement_count": 2773,
+    "agreement_pct": 89.32
+  },
+  "test_6_edge_cases": "completed",
+  "test_7_sensitivity_wifi": [
+    {
+      "wifi_rating": 0,
+      "rf_p_satisfied": 0.9536,
+      "lr_p_satisfied": 0.9804
+    },
+    {
+      "wifi_rating": 1,
+      "rf_p_satisfied": 0.9522,
+      "lr_p_satisfied": 0.9871
+    },
+    {
+      "wifi_rating": 2,
+      "rf_p_satisfied": 0.9522,
+      "lr_p_satisfied": 0.9915
+    },
+    {
+      "wifi_rating": 3,
+      "rf_p_satisfied": 0.9488,
+      "lr_p_satisfied": 0.9944
+    },
+    {
+      "wifi_rating": 4,
+      "rf_p_satisfied": 0.6809,
+      "lr_p_satisfied": 0.9963
+    },
+    {
+      "wifi_rating": 5,
+      "rf_p_satisfied": 0.7718,
+      "lr_p_satisfied": 0.9976
+    }
+  ],
+  "test_8_confusion_matrix": {
+    "rf": {
+      "tp": 9732,
+      "tn": 12904,
+      "fp": 1786,
+      "fn": 1554
+    }
+  },
+  "test_9_speed": [
+    {
+      "batch_size": 1,
+      "rf_ms": 138.1,
+      "lr_ms": 12.83
+    },
+    {
+      "batch_size": 10,
+      "rf_ms": 139.4,
+      "lr_ms": 5.09
+    },
+    {
+      "batch_size": 100,
+      "rf_ms": 106.91,
+      "lr_ms": 10.04
+    },
+    {
+      "batch_size": 1000,
+      "rf_ms": 127.98,
+      "lr_ms": 14.41
+    },
+    {
+      "batch_size": 5000,
+      "rf_ms": 202.55,
+      "lr_ms": 23.99
+    }
+  ]
+}

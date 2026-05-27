@@ -1,0 +1,163 @@
+{
+  "training_summary": {
+    "dataset_rows": 129880,
+    "dataset_cols": 22,
+    "train_samples": 103904,
+    "test_samples": 25976,
+    "target_column": "satisfaction",
+    "positive_class": "Satisfied",
+    "n_categorical": 4,
+    "n_numerical": 18,
+    "categorical_features": [
+      "gender",
+      "customer_type",
+      "type_of_travel",
+      "class"
+    ],
+    "numerical_features": [
+      "age",
+      "flight_distance",
+      "departure_delay",
+      "arrival_delay",
+      "departure_and_arrival_time_convenience",
+      "ease_of_online_booking",
+      "check-in_service",
+      "online_boarding",
+      "gate_location",
+      "on-board_service",
+      "seat_comfort",
+      "leg_room_service",
+      "cleanliness",
+      "food_and_drink",
+      "in-flight_service",
+      "in-flight_wifi_service",
+      "in-flight_entertainment",
+      "baggage_handling"
+    ]
+  },
+  "model_1_logistic_regression": {
+    "hyperparameters": {
+      "max_iter": 1000,
+      "solver": "lbfgs",
+      "class_weight": "balanced",
+      "random_state": 42
+    },
+    "train_time_seconds": 0.652,
+    "test_metrics": {
+      "Accuracy": 0.87142,
+      "Precision": 0.844938,
+      "Recall": 0.862307,
+      "F1-Score": 0.853534,
+      "ROC-AUC": 0.929309,
+      "Log-Loss": 0.332676
+    },
+    "cv_accuracy": {
+      "mean": 0.86809,
+      "std": 0.001363
+    },
+    "cv_f1": {
+      "mean": 0.849291,
+      "std": 0.001836,
+      "per_fold": [
+        0.84823,
+        0.847554,
+        0.849951,
+        0.848124,
+        0.852595
+      ]
+    },
+    "cv_roc_auc": {
+      "mean": 0.925354,
+      "std": 0.001739
+    }
+  },
+  "model_2_random_forest": {
+    "hyperparameters": {
+      "n_estimators": 300,
+      "max_depth": null,
+      "min_samples_split": 5,
+      "min_samples_leaf": 2,
+      "max_features": "sqrt",
+      "class_weight": "balanced",
+      "random_state": 42,
+      "n_jobs": -1
+    },
+    "train_time_seconds": 10.086,
+    "test_metrics": {
+      "Accuracy": 0.96285,
+      "Precision": 0.968498,
+      "Recall": 0.945242,
+      "F1-Score": 0.956728,
+      "ROC-AUC": 0.994368,
+      "Log-Loss": 0.103716
+    },
+    "cv_accuracy": {
+      "mean": 0.961156,
+      "std": 0.000367
+    },
+    "cv_f1": {
+      "mean": 0.954764,
+      "std": 0.000453,
+      "per_fold": [
+        0.954349,
+        0.955207,
+        0.955416,
+        0.954456,
+        0.954393
+      ]
+    },
+    "cv_roc_auc": {
+      "mean": 0.993828,
+      "std": 0.000215
+    },
+    "top_10_feature_importances": [
+      {
+        "feature": "online_boarding",
+        "importance": 0.17668
+      },
+      {
+        "feature": "in-flight_wifi_service",
+        "importance": 0.153043
+      },
+      {
+        "feature": "class",
+        "importance": 0.111967
+      },
+      {
+        "feature": "type_of_travel",
+        "importance": 0.099983
+      },
+      {
+        "feature": "in-flight_entertainment",
+        "importance": 0.054308
+      },
+      {
+        "feature": "seat_comfort",
+        "importance": 0.042937
+      },
+      {
+        "feature": "ease_of_online_booking",
+        "importance": 0.042541
+      },
+      {
+        "feature": "leg_room_service",
+        "importance": 0.038008
+      },
+      {
+        "feature": "customer_type",
+        "importance": 0.036214
+      },
+      {
+        "feature": "flight_distance",
+        "importance": 0.032393
+      }
+    ]
+  },
+  "verdict": {
+    "best_model": "Random Forest",
+    "f1_improvement": 0.103194,
+    "auc_improvement": 0.065059,
+    "accuracy_improvement": 0.09143
+  },
+  "sklearn_version": "1.6.1"
+}

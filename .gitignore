@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+
+# Virtual environments
+venv/
+env/
+.env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Large model files (exceed GitHub 100MB limit)
+models/rf_pipeline.pkl
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Test artifacts
+test_dashboard.py
