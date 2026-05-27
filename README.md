@@ -94,4 +94,4 @@ Start the local Streamlit development server:
 ```bash
 streamlit run dashboard/app.py
 ```
-Open **http://localhost:8501** in your web browser.
+
